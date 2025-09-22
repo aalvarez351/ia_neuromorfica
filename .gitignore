@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# Data and results (keep sample data and analysis results for repo)
+data/processed/
+data/synthetic/
+# Keep experiments/results/ for repository
+# Keep sample CSV files for repository
+*.npz
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker/ssl/cert.pem
+docker/ssl/key.pem
+docker/logs/
+
+# Docker volumes (local development)
+redis_data/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

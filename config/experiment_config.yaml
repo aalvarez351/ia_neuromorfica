@@ -1,0 +1,6 @@
+experiment:
+  name: "SNN MNIST"
+  dataset: "digits"
+  model: "snn_mlp_hybrid"
+  timesteps: 50
+  hardware: "cpu"  # or "gpu"

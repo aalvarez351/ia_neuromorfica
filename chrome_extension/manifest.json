@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "IA Neuromórfica Democratizada - Chat con Páginas Web",
+  "version": "1.0.0",
+  "description": "Extensión que permite conversar con IA neuromórfica sobre el contenido de páginas web usando voz.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "microphone"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chat Neuromórfico",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,16 @@
+ID,Ubicación,Tipo,Precio,Área_m2,Habitaciones,Baños,Estado,Fecha_Publicación
+1,Centro,Casa,250000,120,3,2,Nuevo,2024-01-15
+2,Norte,Apartamento,180000,85,2,1,Usado,2024-01-10
+3,Sur,Terreno,95000,300,N/A,N/A,Vacío,2024-01-20
+4,Centro,Apartamento,220000,95,3,2,Nuevo,2024-01-12
+5,Oeste,Casa,320000,150,4,3,Usado,2024-01-08
+6,Norte,Casa,280000,130,3,2,Nuevo,2024-01-18
+7,Sur,Apartamento,160000,75,1,1,Usado,2024-01-05
+8,Centro,Terreno,120000,250,N/A,N/A,Vacío,2024-01-22
+9,Oeste,Apartamento,195000,90,2,2,Nuevo,2024-01-14
+10,Norte,Casa,350000,180,4,3,Nuevo,2024-01-16
+11,Sur,Casa,275000,125,3,2,Usado,2024-01-09
+12,Centro,Apartamento,240000,100,3,2,Nuevo,2024-01-19
+13,Oeste,Terreno,85000,200,N/A,N/A,Vacío,2024-01-11
+14,Norte,Apartamento,170000,80,2,1,Usado,2024-01-07
+15,Sur,Casa,300000,140,4,2,Nuevo,2024-01-21

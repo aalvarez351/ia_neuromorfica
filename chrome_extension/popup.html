@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Neuromórfico</title>
+    <style>
+        body {
+            width: 400px;
+            height: 500px;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            padding: 20px;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+        .chat-container {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        .message.user {
+            background: rgba(255, 255, 255, 0.2);
+            text-align: right;
+        }
+        .message.ai {
+            background: rgba(0, 123, 255, 0.8);
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .voice-btn {
+            background: #dc3545;
+        }
+        .voice-btn:hover {
+            background: #c82333;
+        }
+        .status {
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 IA Neuromórfica</h1>
+            <p>Chat con páginas web</p>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="message ai">
+                ¡Hola! Soy tu asistente neuromórfico. Haz clic en "Analizar Página" para comenzar a conversar sobre el contenido de esta página web.
+            </div>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="messageInput" placeholder="Escribe tu mensaje..." />
+            <button id="sendBtn">Enviar</button>
+            <button id="voiceBtn" class="voice-btn">🎤</button>
+        </div>
+
+        <div class="input-container" style="margin-top: 10px;">
+            <button id="analyzeBtn" style="flex: 1; background: #007bff;">Analizar Página</button>
+        </div>
+
+        <div class="status" id="status">Estado: Listo</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

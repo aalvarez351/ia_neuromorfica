@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # Backend Python/FastAPI
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: neuromorphic_backend
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data:ro
+      - ./experiments/results:/app/experiments/results
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    networks:
+      - neuromorphic_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend Vue.js
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: neuromorphic_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - neuromorphic_network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: neuromorphic_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - neuromorphic_network
+    restart: unless-stopped
+
+  # Redis como base de datos súper veloz
+  redis:
+    image: redis:7-alpine
+    container_name: neuromorphic_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./docker/redis.conf:/etc/redis/redis.conf:ro
+    networks:
+      - neuromorphic_network
+    restart: unless-stopped
+    command: redis-server /etc/redis/redis.conf
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # PostgreSQL para datos estructurados (opcional pero recomendado)
+  postgres:
+    image: postgres:15-alpine
+    container_name: neuromorphic_postgres
+    environment:
+      POSTGRES_DB: neuromorphic_db
+      POSTGRES_USER: neuromorphic_user
+      POSTGRES_PASSWORD: neuromorphic_password_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - neuromorphic_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neuromorphic_user -d neuromorphic_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis_data:
+  postgres_data:
+
+networks:
+  neuromorphic_network:
+    driver: bridge

@@ -1,0 +1,6 @@
+{
+  "cpu_cores": 8,
+  "ram_gb": 32,
+  "gpu": "NVIDIA RTX 3060",
+  "os": "Windows"
+}

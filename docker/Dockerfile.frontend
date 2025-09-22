@@ -1,0 +1,39 @@
+# Dockerfile para el frontend Vue.js
+FROM node:18-alpine AS build-stage
+
+# Instalar dependencias del sistema
+RUN apk add --no-cache git
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Copiar archivos de configuración
+COPY package*.json ./
+
+# Instalar dependencias
+RUN npm ci --only=production
+
+# Copiar código fuente
+COPY . .
+
+# Build de producción
+RUN npm run build
+
+# Etapa de producción con Nginx
+FROM nginx:alpine AS production-stage
+
+# Copiar configuración de Nginx personalizada
+COPY docker/nginx-frontend.conf /etc/nginx/nginx.conf
+
+# Copiar archivos build del frontend
+COPY --from=build-stage /app/dist /usr/share/nginx/html
+
+# Exponer puerto
+EXPOSE 80
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost/ || exit 1
+
+# Comando por defecto
+CMD ["nginx", "-g", "daemon off;"]
